@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Arya Yusril Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+        .login-box {
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-box h2 { margin-bottom: 10px; font-weight: 300; }
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+        }
+        /* Style agar input yang terisi otomatis tidak berubah warna biru/kuning di browser */
+        input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 30px #222 inset !important;
+            -webkit-text-fill-color: white !important;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background: #ccc;
+            transform: translateY(-2px);
+        }
+        #error-msg { color: #ff4d4d; font-size: 0.8rem; margin-bottom: 10px; display: none; }
+        .hint { font-size: 0.7rem; opacity: 0.5; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Portofolio Login</h2>
+            <p style="opacity: 0.6; margin-bottom: 20px; font-size: 0.9rem;">Click unlock to see my work</p>
+            
+            <div id="error-msg">Incorrect email or password.</div>
+            
+            <input type="email" id="email" value="yusrilarya@gmail.com" placeholder="Email">
+            
+            <input type="password" id="password" value="arya123" placeholder="Password">
+            
+            <button class="btn-login" onclick="checkLogin()">Unlock Now</button>
+            
+            <p class="hint">Developed by Arya Yusril &copy; 2025</p>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const emailInput = document.getElementById('email').value;
+            const passInput = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            // Logika pengecekan
+            if (emailInput === 'yusrilarya@gmail.com' && passInput === 'arya123') {
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html'; 
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Jalankan pengecekan otomatis jika user sudah login sebelumnya
+        window.onload = function() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
